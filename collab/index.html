@@ -265,8 +265,9 @@ html.th .hero-cta{font-family:"Noto Sans Thai",var(--disp);letter-spacing:.02em;
 @keyframes slideR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 
 /* tuk-tuk drive-by */
-.road{position:absolute;left:0;right:0;height:0;pointer-events:none;z-index:5}
-.road-ticker{top:-4px}
+/* a clipped strip, so the tuk-tuk driving off the right edge cannot widen the page */
+.road{position:absolute;left:0;right:0;height:80px;overflow:hidden;pointer-events:none;z-index:5}
+.road-ticker{top:-84px} /* bottom edge sits 4px above the ticker */
 .tuk{position:absolute;bottom:0;left:0;width:104px;transform:translateX(-140px)}
 .tuk-inner{animation:tukbob .5s ease-in-out infinite alternate}
 @keyframes tukbob{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
@@ -473,7 +474,8 @@ html.th .fact-label{letter-spacing:.04em;text-transform:none}
 .as-of{text-align:center;color:var(--dim);font-size:12.5px;margin-top:clamp(20px,3vh,28px)}
 .as-of{text-align:center;color:var(--dim);font-size:12.5px;margin-top:clamp(20px,3vh,28px)}
 
-/* ---------- partner logos ---------- */
+/* ---------- partner logos ----------
+   brightness(0) paints every opaque pixel, so logos here need transparent backgrounds */
 .logo-row{
   display:flex;flex-wrap:wrap;justify-content:center;align-items:center;
   gap:clamp(22px,4.5vw,46px);max-width:760px;margin:clamp(30px,5vh,44px) auto 0;
@@ -996,9 +998,9 @@ html.static{scroll-behavior:auto}
   <div class="logo-row reveal">
     <img src="../images/logos/sri-panwa.png" alt="Sri Panwa" width="300" height="98" loading="lazy">
     <img src="../images/logos/intercontinental.svg" alt="InterContinental" width="125" height="63" loading="lazy">
-    <img src="../images/logos/siam-paragon.png" alt="Siam Paragon" width="295" height="200" loading="lazy">
+    <img src="img/logos/siam-paragon.png" alt="Siam Paragon" width="295" height="200" loading="lazy">
     <img src="../images/logos/central.svg" alt="Central" width="389" height="40" loading="lazy">
-    <img src="../images/logos/tagthai.svg" alt="TAGTHAi" width="139" height="53" loading="lazy">
+    <img src="img/logos/tagthai.svg" alt="TAGTHAi" width="139" height="53" loading="lazy">
     <img src="../images/logos/eveandboy.svg" alt="EVEANDBOY" width="551" height="76" loading="lazy">
     <img src="../images/logos/hungryhub.png" alt="HungryHub" width="754" height="225" loading="lazy">
     <img src="../images/logos/capcut.svg" alt="CapCut" width="960" height="182" loading="lazy">
