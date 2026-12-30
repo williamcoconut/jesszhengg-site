@@ -1,1 +1,7 @@
 .DS_Store
+# Working files, kept on the Mac only. Everything committed here is published.
+CLAUDE.md
+TASKS.md
+NOTES.md
+build_tiers.py
+temp/*.md
